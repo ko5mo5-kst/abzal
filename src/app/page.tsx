@@ -1,3 +1,5 @@
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -10,6 +12,8 @@ import {
   Phone,
   Star,
   Users,
+  Clock,
+  Award,
 } from 'lucide-react';
 import {
   Carousel,
@@ -19,7 +23,8 @@ import {
   CarouselPrevious,
 } from '@/components/ui/carousel';
 
-import { courses, testimonials } from '@/lib/data';
+import { courses, testimonials, demoTeacher } from '@/lib/data';
+import type { Course } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -33,6 +38,9 @@ import Header from '@/components/layout/header';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useState } from 'react';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Separator } from '@/components/ui/separator';
 
 const advantages = [
   {
@@ -60,7 +68,119 @@ const advantages = [
   },
 ];
 
+
+function CourseDetailModal({ course, isOpen, onOpenChange, onShowContactForm }: { course: Course | null, isOpen: boolean, onOpenChange: (open: boolean) => void, onShowContactForm: () => void }) {
+    if (!course) return null;
+  
+    return (
+      <Dialog open={isOpen} onOpenChange={onOpenChange}>
+        <DialogContent className="sm:max-w-2xl">
+          <DialogHeader>
+            <Badge variant="outline" className="w-fit mb-2">{course.level}</Badge>
+            <DialogTitle className="font-headline text-3xl">{course.title}</DialogTitle>
+            <DialogDescription>{course.description}</DialogDescription>
+          </DialogHeader>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
+              <div>
+                  <Image
+                    src={course.imageUrl}
+                    width={400}
+                    height={250}
+                    alt={course.title}
+                    data-ai-hint="language learning"
+                    className="rounded-lg object-cover w-full aspect-video"
+                  />
+              </div>
+              <div className="space-y-4">
+                  <div>
+                    <h3 className="font-semibold mb-2">Что вас ждет на курсе:</h3>
+                    <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                        <li>Интерактивные занятия с носителем языка</li>
+                        <li>Доступ к онлайн-платформе 24/7</li>
+                        <li>Разговорные клубы и практические задания</li>
+                        <li>Персональная обратная связь от преподавателя</li>
+                    </ul>
+                  </div>
+                  <Separator />
+                 <div className="flex items-center gap-4">
+                    <Clock className="h-5 w-5 text-primary" />
+                    <p><strong>Длительность:</strong> 3 месяца (24 занятия)</p>
+                 </div>
+                 <div className="flex items-center gap-4">
+                    <Award className="h-5 w-5 text-primary" />
+                    <p><strong>По окончании:</strong> Сертификат</p>
+                 </div>
+                 <Separator />
+                 <div className="flex items-center gap-3">
+                     <Avatar>
+                        <AvatarImage src={demoTeacher.avatarUrl} alt={demoTeacher.name} />
+                        <AvatarFallback>{demoTeacher.name[0]}</AvatarFallback>
+                     </Avatar>
+                     <div>
+                         <p className="font-semibold">Преподаватель</p>
+                         <p className="text-sm text-muted-foreground">{demoTeacher.name}</p>
+                     </div>
+                 </div>
+              </div>
+          </div>
+          <DialogFooter className="flex-col sm:flex-row gap-2">
+            <div className="flex-1 text-left">
+                <p className="text-2xl font-bold">{course.price.toLocaleString('kk-KZ')} ₸</p>
+            </div>
+            <Button variant="outline" onClick={() => { onOpenChange(false); onShowContactForm(); }}>
+                Обратная связь
+            </Button>
+            <Button asChild>
+                <Link href="/dashboard">Записаться на курс</Link>
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+    );
+}
+
+function ContactModal({ isOpen, onOpenChange }: { isOpen: boolean, onOpenChange: (open: boolean) => void }) {
+    return (
+        <Dialog open={isOpen} onOpenChange={onOpenChange}>
+            <DialogContent className="sm:max-w-md">
+                <Card className="border-0 shadow-none">
+                    <CardHeader>
+                        <CardTitle>Форма обратной связи</CardTitle>
+                        <CardDescription>
+                        Заполните форму, чтобы записаться на пробный урок или задать вопрос.
+                        </CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <form className="space-y-4">
+                        <Input placeholder="Ваше имя" />
+                        <Input type="email" placeholder="Ваш Email" />
+                        <Input type="tel" placeholder="Ваш телефон" />
+                        <Textarea placeholder="Ваше сообщение (необязательно)" />
+                        <Button type="submit" className="w-full">
+                            Отправить
+                        </Button>
+                        </form>
+                    </CardContent>
+                </Card>
+            </DialogContent>
+      </Dialog>
+    )
+}
+
 export default function Home() {
+  const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
+  const [isCourseModalOpen, setIsCourseModalOpen] = useState(false);
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
+
+  const handleDetailsClick = (course: Course) => {
+    setSelectedCourse(course);
+    setIsCourseModalOpen(true);
+  };
+  
+  const handleShowContactForm = () => {
+    setIsContactModalOpen(true);
+  }
+
   return (
     <div className="flex min-h-screen w-full flex-col">
       <Header />
@@ -72,6 +192,7 @@ export default function Home() {
               alt="Фоновое изображение"
               fill
               className="object-cover"
+              priority
               data-ai-hint="learning education"
             />
             <div className="absolute inset-0 bg-black/50" />
@@ -94,8 +215,8 @@ export default function Home() {
                     <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 </Button>
-                <Button asChild size="lg" variant="secondary">
-                  <Link href="#contacts">Записаться на пробный урок</Link>
+                <Button onClick={handleShowContactForm} size="lg" variant="secondary">
+                  Записаться на пробный урок
                 </Button>
               </div>
             </div>
@@ -156,17 +277,17 @@ export default function Home() {
               {courses.map((course) => (
                 <Card
                   key={course.id}
-                  className="transform transition-transform duration-300 hover:scale-105 hover:shadow-xl"
+                  className="flex flex-col transform transition-transform duration-300 hover:scale-105 hover:shadow-xl"
                 >
                   <CardHeader>
-                    <div className="mb-4 flex items-center justify-center">
+                    <div className="mb-4">
                       <Image
                         src={course.imageUrl}
                         width={400}
                         height={250}
                         alt={course.title}
                         data-ai-hint="language learning"
-                        className="rounded-lg object-cover"
+                        className="rounded-lg object-cover w-full aspect-video"
                       />
                     </div>
                     <CardTitle className="font-headline">
@@ -174,19 +295,17 @@ export default function Home() {
                     </CardTitle>
                     <Badge variant="outline">{course.level}</Badge>
                   </CardHeader>
-                  <CardContent>
-                    <p className="mb-4 text-muted-foreground">
+                  <CardContent className="flex-1 flex flex-col">
+                    <p className="mb-4 text-muted-foreground flex-1">
                       {course.description}
                     </p>
                     <div className="flex items-center justify-between">
                       <p className="text-2xl font-bold">
                         {course.price.toLocaleString('kk-KZ')} ₸
                       </p>
-                      <Button asChild>
-                        <Link href={`/courses/${course.id}/lessons/1`}>
-                          <BookOpen className="mr-2 h-4 w-4" />
-                          Подробнее
-                        </Link>
+                      <Button onClick={() => handleDetailsClick(course)}>
+                        <BookOpen className="mr-2 h-4 w-4" />
+                        Подробнее
                       </Button>
                     </div>
                   </CardContent>
@@ -253,35 +372,38 @@ export default function Home() {
                   align: 'start',
                   loop: true,
                 }}
+                className="w-full"
               >
                 <CarouselContent>
                   {testimonials.map((testimonial) => (
-                    <CarouselItem key={testimonial.id}>
-                      <Card>
-                        <CardContent className="flex flex-col items-center justify-center p-6 text-center">
-                          <Avatar className="mb-4 h-20 w-20">
-                            <AvatarImage
-                              src={testimonial.avatarUrl}
-                              alt={testimonial.name}
-                            />
-                            <AvatarFallback>
-                              {testimonial.name[0]}
-                            </AvatarFallback>
-                          </Avatar>
-                          <p className="mb-4 text-lg italic text-muted-foreground">
-                            &quot;{testimonial.quote}&quot;
-                          </p>
-                          <p className="font-semibold">{testimonial.name}</p>
-                          <p className="text-sm text-muted-foreground">
-                            {testimonial.course}
-                          </p>
-                        </CardContent>
-                      </Card>
+                    <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/1">
+                       <div className="p-1">
+                          <Card>
+                            <CardContent className="flex flex-col items-center justify-center p-6 text-center">
+                              <Avatar className="mb-4 h-20 w-20">
+                                <AvatarImage
+                                  src={testimonial.avatarUrl}
+                                  alt={testimonial.name}
+                                />
+                                <AvatarFallback>
+                                  {testimonial.name[0]}
+                                </AvatarFallback>
+                              </Avatar>
+                              <p className="mb-4 text-lg italic text-muted-foreground">
+                                &quot;{testimonial.quote}&quot;
+                              </p>
+                              <p className="font-semibold">{testimonial.name}</p>
+                              <p className="text-sm text-muted-foreground">
+                                {testimonial.course}
+                              </p>
+                            </CardContent>
+                          </Card>
+                       </div>
                     </CarouselItem>
                   ))}
                 </CarouselContent>
-                <CarouselPrevious className="-left-12" />
-                <CarouselNext className="-right-12" />
+                <CarouselPrevious className="hidden sm:flex" />
+                <CarouselNext className="hidden sm:flex" />
               </Carousel>
             </div>
           </div>
@@ -336,28 +458,30 @@ export default function Home() {
             </Card>
           </div>
           <div className="container mt-12 px-4 md:px-6">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2499.736025686001!2d63.6260906157159!3d53.2104089799513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x43d3c26d6b1d4e6f%3A0x8f2d5f8b9e6a0d8e!2z0LDRgNCz0LDQvdC40YHRgtCw0L0g0JjQvdC-LdCQ0LHQuNC90LDRgQ!5e0!3m2!1sru!2skz!4v1620912999999!5m2!1sru!2skz"
-              width="100%"
-              height="450"
-              style={{ border: 0 }}
-              allowFullScreen={true}
-              loading="lazy"
-              title="Карта"
-            ></iframe>
+             <div className="overflow-hidden rounded-lg">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2499.736025686001!2d63.6260906157159!3d53.2104089799513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x43d3c26d6b1d4e6f%3A0x8f2d5f8b9e6a0d8e!2z0LDRgNCz0LDQvdC40YHRgtCw0L0g0JjQvdC-LdCQ0LHQuNC90LDRgQ!5e0!3m2!1sru!2skz!4v1620912999999!5m2!1sru!2skz"
+                    width="100%"
+                    height="450"
+                    style={{ border: 0 }}
+                    allowFullScreen={true}
+                    loading="lazy"
+                    title="Карта"
+                ></iframe>
+            </div>
           </div>
         </section>
       </main>
 
       <footer className="border-t bg-secondary">
-        <div className="container flex flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row md:px-6">
+        <div className="container flex flex-col items-center justify-between gap-4 px-4 py-8 text-center sm:flex-row md:px-6">
           <div className="flex items-center gap-2">
             <BookOpen className="h-6 w-6 text-primary" />
             <span className="font-headline text-lg font-semibold">
               AbzalSchool
             </span>
           </div>
-          <p className="text-center text-xs text-muted-foreground sm:text-left">
+          <p className="text-xs text-muted-foreground sm:text-left">
             &copy; {new Date().getFullYear()} AbzalSchool. Все права защищены.
             <br />
             г. Костанай, Казахстан.
@@ -380,6 +504,17 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      <CourseDetailModal 
+        course={selectedCourse}
+        isOpen={isCourseModalOpen}
+        onOpenChange={setIsCourseModalOpen}
+        onShowContactForm={handleShowContactForm}
+      />
+      <ContactModal
+        isOpen={isContactModalOpen}
+        onOpenChange={setIsContactModalOpen}
+      />
     </div>
   );
 }
