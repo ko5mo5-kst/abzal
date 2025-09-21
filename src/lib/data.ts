@@ -65,7 +65,7 @@ export const courses: Course[] = [
     level: 'A1',
     description: 'Начните свой путь с основ английского. Изучите базовую лексику и грамматику.',
     price: 25000,
-    imageUrl: 'https://placehold.co/400x250/E2E8F0/1C2A36?text=Course',
+    imageUrl: 'https://picsum.photos/seed/course1/400/250',
     lessons: [
       {
         id: '1',
@@ -154,7 +154,7 @@ export const courses: Course[] = [
     level: 'A2',
     description: 'Закрепите базовые знания. Понимайте простые предложения и часто используемые выражения.',
     price: 30000,
-    imageUrl: 'https://placehold.co/400x250/E2E8F0/1C2A36?text=Course',
+    imageUrl: 'https://picsum.photos/seed/course2/400/250',
     lessons: [
       {
         id: '1',
@@ -173,7 +173,7 @@ export const courses: Course[] = [
     level: 'B1',
     description: 'Участвуйте в беседах на знакомые темы, описывайте впечатления и события.',
     price: 35000,
-    imageUrl: 'https://placehold.co/400x250/E2E8F0/1C2A36?text=Course',
+    imageUrl: 'https://picsum.photos/seed/course3/400/250',
     lessons: [
       {
         id: '1',
@@ -192,7 +192,7 @@ export const courses: Course[] = [
     level: 'B2',
     description: 'Понимайте сложные тексты и общайтесь с достаточной степенью беглости и спонтанности.',
     price: 40000,
-    imageUrl: 'https://placehold.co/400x250/E2E8F0/1C2A36?text=Course',
+    imageUrl: 'https://picsum.photos/seed/course4/400/250',
     lessons: [
       {
         id: '1',
@@ -211,7 +211,7 @@ export const courses: Course[] = [
     level: 'C1',
     description: 'Гибко используйте язык в социальных, академических и профессиональных целях.',
     price: 45000,
-    imageUrl: 'https://placehold.co/400x250/E2E8F0/1C2A36?text=Course',
+    imageUrl: 'https://picsum.photos/seed/course5/400/250',
     lessons: [
       {
         id: '1',
@@ -230,7 +230,7 @@ export const courses: Course[] = [
     level: 'C2',
     description: 'С легкостью понимайте практически все услышанное или прочитанное. Выражайтесь спонтанно.',
     price: 50000,
-    imageUrl: 'https://placehold.co/400x250/E2E8F0/1C2A36?text=Course',
+    imageUrl: 'https://picsum.photos/seed/course6/400/250',
     lessons: [
       {
         id: '1',

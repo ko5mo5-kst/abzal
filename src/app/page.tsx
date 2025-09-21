@@ -286,7 +286,7 @@ export default function Home() {
                         width={400}
                         height={250}
                         alt={course.title}
-                        data-ai-hint="language learning"
+                        data-ai-hint="english learning"
                         className="rounded-lg object-cover w-full aspect-video"
                       />
                     </div>
@@ -301,7 +301,7 @@ export default function Home() {
                     </p>
                     <div className="flex items-center justify-between">
                       <p className="text-2xl font-bold">
-                        {course.price.toLocaleString('kk-KZ')} ₸
+                        {course.price.toLocaleString('kk-KZ')} ₸ 
                       </p>
                       <Button onClick={() => handleDetailsClick(course)}>
                         <BookOpen className="mr-2 h-4 w-4" />
