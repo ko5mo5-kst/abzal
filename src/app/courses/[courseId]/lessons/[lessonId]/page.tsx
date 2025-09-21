@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState, useMemo } from 'react';
+import { useParams } from 'next/navigation';
 import { ArrowLeft, Book, Check, ChevronRight, GraduationCap } from 'lucide-react';
 import { courses } from '@/lib/data';
 import type { Course, Lesson, QuizQuestion } from '@/lib/data';
@@ -139,11 +140,8 @@ function LessonQuiz({ lesson, onComplete }: { lesson: Lesson; onComplete: (score
   );
 }
 
-export default function LessonPage({
-  params,
-}: {
-  params: { courseId: string; lessonId: string };
-}) {
+export default function LessonPage() {
+  const params = useParams<{ courseId: string; lessonId: string }>();
   const [language, setLanguage] = useState<Language>('ru');
   const [quizScore, setQuizScore] = useState<number | null>(null);
   const [showQuiz, setShowQuiz] = useState(false);
