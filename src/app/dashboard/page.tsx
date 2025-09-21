@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import {
   Award,
@@ -6,7 +8,9 @@ import {
   Footprints,
   MessageSquare,
   Rocket,
+  Send,
   Star,
+  Loader2,
 } from 'lucide-react';
 
 import DashboardLayout from '@/components/dashboard/layout';
@@ -31,16 +35,146 @@ import {
   studentProgress,
   courses,
   achievements,
-  chatMessages,
+  chatMessages as initialChatMessages,
+  demoTeacher
 } from '@/lib/data';
+import type { Student } from '@/lib/data';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import SkillsChart from './skills-chart';
+import { useState, useRef, useEffect } from 'react';
+import { sendChatMessage } from '@/actions/chat';
+import { useToast } from '@/hooks/use-toast';
+
 
 const iconMap: { [key: string]: React.ElementType } = {
   Footprints,
   Rocket,
   Star,
 };
+
+type Message = {
+    id: number;
+    sender: Student;
+    text: string;
+    timestamp: string;
+};
+
+function ChatWidget() {
+  const [messages, setMessages] = useState<Message[]>(initialChatMessages);
+  const [inputValue, setInputValue] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const { toast } = useToast();
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+        const scrollViewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
+        if (scrollViewport) {
+            scrollViewport.scrollTop = scrollViewport.scrollHeight;
+        }
+    }
+  }, [messages]);
+  
+
+  const handleSendMessage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!inputValue.trim() || isLoading) return;
+
+    const userMessage: Message = {
+      id: Date.now(),
+      sender: demoStudent,
+      text: inputValue,
+      timestamp: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    setInputValue('');
+    setIsLoading(true);
+
+    const result = await sendChatMessage({ studentName: demoStudent.name, message: userMessage.text });
+    
+    if(result.success && result.response) {
+        const botMessage: Message = {
+            id: Date.now() + 1,
+            sender: demoTeacher,
+            text: result.response,
+            timestamp: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }),
+        };
+        setMessages(prev => [...prev, botMessage]);
+    } else {
+        toast({
+            variant: 'destructive',
+            title: "Ошибка",
+            description: result.error
+        })
+    }
+    setIsLoading(false);
+  };
+
+  return (
+    <Card id="chat">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <MessageSquare /> Чат с преподавателем
+        </CardTitle>
+        <CardDescription>
+          Есть вопрос? AI-ассистент готов помочь вам в любое время.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="flex h-[400px] flex-col">
+        <ScrollArea className="flex-1 p-4" ref={scrollAreaRef}>
+            <div className="space-y-4">
+              {messages.map((msg) => (
+                <div key={msg.id} className={`flex items-end gap-2 ${msg.sender.id === demoStudent.id ? 'justify-end' : ''}`}>
+                  {msg.sender.id !== demoStudent.id && (
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={msg.sender.avatarUrl} alt={msg.sender.name} />
+                      <AvatarFallback>{msg.sender.name[0]}</AvatarFallback>
+                    </Avatar>
+                  )}
+                  <div className={`max-w-xs rounded-lg p-3 ${msg.sender.id === demoStudent.id ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>
+                    <p className="text-sm">{msg.text}</p>
+                    <p className={`text-xs mt-1 ${msg.sender.id === demoStudent.id ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>{msg.timestamp}</p>
+                  </div>
+                  {msg.sender.id === demoStudent.id && (
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={msg.sender.avatarUrl} alt={msg.sender.name} />
+                      <AvatarFallback>{msg.sender.name[0]}</AvatarFallback>
+                    </Avatar>
+                  )}
+                </div>
+              ))}
+              {isLoading && (
+                 <div className="flex items-end gap-2">
+                    <Avatar className="h-8 w-8">
+                        <AvatarImage src={demoTeacher.avatarUrl} alt={demoTeacher.name} />
+                        <AvatarFallback>{demoTeacher.name[0]}</AvatarFallback>
+                    </Avatar>
+                    <div className="max-w-xs rounded-lg p-3 bg-secondary">
+                        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+                    </div>
+                </div>
+              )}
+            </div>
+          </ScrollArea>
+          <form onSubmit={handleSendMessage} className="flex items-center gap-2 border-t p-4">
+            <Input
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              placeholder="Введите ваше сообщение..."
+              className="flex-1"
+              disabled={isLoading}
+            />
+            <Button type="submit" disabled={isLoading || !inputValue.trim()}>
+                {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send />}
+            </Button>
+          </form>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 export default function StudentDashboardPage() {
   const studentCourses = studentProgress.filter(
@@ -155,46 +289,7 @@ export default function StudentDashboardPage() {
             </Card>
           </div>
           
-          <Card id="chat">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2"><MessageSquare /> Чат с преподавателем</CardTitle>
-                <CardDescription>
-                  Есть вопрос? Спросите своего преподавателя напрямую.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex h-[400px] flex-col">
-                  <ScrollArea className="flex-1 p-4">
-                    <div className="space-y-4">
-                    {chatMessages.map((msg) => (
-                      <div key={msg.id} className={`flex items-end gap-2 ${msg.sender.id === demoStudent.id ? 'justify-end' : ''}`}>
-                        {msg.sender.id !== demoStudent.id && (
-                          <Avatar className="h-8 w-8">
-                            <AvatarImage src={msg.sender.avatarUrl} alt={msg.sender.name} />
-                            <AvatarFallback>{msg.sender.name[0]}</AvatarFallback>
-                          </Avatar>
-                        )}
-                        <div className={`max-w-xs rounded-lg p-3 ${msg.sender.id === demoStudent.id ? 'bg-primary text-primary-foreground' : 'bg-secondary'}`}>
-                          <p className="text-sm">{msg.text}</p>
-                          <p className={`text-xs mt-1 ${msg.sender.id === demoStudent.id ? 'text-primary-foreground/70' : 'text-muted-foreground'}`}>{msg.timestamp}</p>
-                        </div>
-                         {msg.sender.id === demoStudent.id && (
-                          <Avatar className="h-8 w-8">
-                            <AvatarImage src={msg.sender.avatarUrl} alt={msg.sender.name} />
-                            <AvatarFallback>{msg.sender.name[0]}</AvatarFallback>
-                          </Avatar>
-                        )}
-                      </div>
-                    ))}
-                    </div>
-                  </ScrollArea>
-                  <div className="flex items-center gap-2 border-t p-4">
-                    <Input placeholder="Введите ваше сообщение..." className="flex-1" />
-                    <Button>Отправить</Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+          <ChatWidget />
         </div>
       </div>
     </DashboardLayout>
