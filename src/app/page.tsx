@@ -140,25 +140,29 @@ function CourseDetailModal({ course, isOpen, onOpenChange, onShowContactForm }: 
 }
 
 function ContactModal({ isOpen, onOpenChange }: { isOpen: boolean, onOpenChange: (open: boolean) => void }) {
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        // Здесь может быть логика отправки данных
+        onOpenChange(false);
+    }
     return (
         <Dialog open={isOpen} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-md">
                 <Card className="border-0 shadow-none">
                     <CardHeader>
-                        <CardTitle>Форма обратной связи</CardTitle>
+                        <CardTitle>Запись на пробный урок</CardTitle>
                         <CardDescription>
-                        Заполните форму, чтобы записаться на пробный урок или задать вопрос.
+                            Оставьте свои данные, и мы свяжемся с вами для подтверждения.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <form className="space-y-4">
-                        <Input placeholder="Ваше имя" />
-                        <Input type="email" placeholder="Ваш Email" />
-                        <Input type="tel" placeholder="Ваш телефон" />
-                        <Textarea placeholder="Ваше сообщение (необязательно)" />
-                        <Button type="submit" className="w-full">
-                            Отправить
-                        </Button>
+                        <form onSubmit={handleSubmit} className="space-y-4">
+                            <Input placeholder="Имя" required />
+                            <Input placeholder="Фамилия" required />
+                            <Input type="tel" placeholder="Номер телефона" required />
+                            <Button type="submit" className="w-full">
+                                Запросить звонок
+                            </Button>
                         </form>
                     </CardContent>
                 </Card>
