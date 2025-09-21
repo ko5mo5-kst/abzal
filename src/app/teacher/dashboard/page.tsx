@@ -1,4 +1,4 @@
-import { Award, Users, BarChart, Percent, Activity } from 'lucide-react';
+import { Users, Percent, Activity } from 'lucide-react';
 
 import DashboardLayout from '@/components/dashboard/layout';
 import {
@@ -26,7 +26,7 @@ export default function TeacherDashboardPage() {
     <DashboardLayout role="teacher">
       <div className="mx-auto grid w-full max-w-6xl gap-2">
         <h1 className="font-headline text-3xl font-semibold">
-          Teacher Dashboard
+          Панель преподавателя
         </h1>
       </div>
       <div className="mx-auto grid w-full max-w-6xl items-start gap-6">
@@ -34,21 +34,21 @@ export default function TeacherDashboardPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Total Students
+                Всего студентов
               </CardTitle>
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{students.length}</div>
               <p className="text-xs text-muted-foreground">
-                Active in your courses
+                Активны на ваших курсах
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
-                Avg. Completion
+                Среднее завершение
               </CardTitle>
               <Percent className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
@@ -61,19 +61,19 @@ export default function TeacherDashboardPage() {
                 %
               </div>
               <p className="text-xs text-muted-foreground">
-                Across all courses
+                По всем курсам
               </p>
             </CardContent>
           </Card>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Active Courses</CardTitle>
+              <CardTitle className="text-sm font-medium">Активные курсы</CardTitle>
               <Activity className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold">{courses.length}</div>
               <p className="text-xs text-muted-foreground">
-                Published and available
+                Опубликованы и доступны
               </p>
             </CardContent>
           </Card>
@@ -81,18 +81,18 @@ export default function TeacherDashboardPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Card id="students">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Users /> Student Progress</CardTitle>
+              <CardTitle className="flex items-center gap-2"><Users /> Прогресс студентов</CardTitle>
               <CardDescription>
-                Overview of student performance.
+                Обзор успеваемости студентов.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Student</TableHead>
-                    <TableHead>Course</TableHead>
-                    <TableHead className="text-right">Progress</TableHead>
+                    <TableHead>Студент</TableHead>
+                    <TableHead>Курс</TableHead>
+                    <TableHead className="text-right">Прогресс</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>

@@ -28,7 +28,7 @@ import { useToast } from '@/hooks/use-toast';
 import { students } from '@/lib/data';
 
 const gamificationSchema = z.object({
-  studentId: z.string().min(1, 'Please select a student.'),
+  studentId: z.string().min(1, 'Пожалуйста, выберите студента.'),
   lessonCompletionPercentage: z.number().min(0).max(100),
   teacherFeedbackScore: z.number().min(0).max(100),
   activityLevel: z.enum(['low', 'medium', 'high']),
@@ -62,7 +62,7 @@ export default function GamificationTool() {
     } else {
       toast({
         variant: 'destructive',
-        title: 'Error',
+        title: 'Ошибка',
         description: response.error,
       });
     }
@@ -73,16 +73,16 @@ export default function GamificationTool() {
     <Card id="gamification">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Award /> Gamification Tool
+          <Award /> Инструмент геймификации
         </CardTitle>
         <CardDescription>
-          Award achievements based on student performance.
+          Присуждайте достижения на основе успеваемости студентов.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
           <div className="space-y-2">
-            <Label htmlFor="studentId">Student</Label>
+            <Label htmlFor="studentId">Студент</Label>
             <Controller
               name="studentId"
               control={control}
@@ -92,7 +92,7 @@ export default function GamificationTool() {
                   defaultValue={field.value}
                 >
                   <SelectTrigger id="studentId">
-                    <SelectValue placeholder="Select a student" />
+                    <SelectValue placeholder="Выберите студента" />
                   </SelectTrigger>
                   <SelectContent>
                     {students.map((student) => (
@@ -108,7 +108,7 @@ export default function GamificationTool() {
           </div>
 
           <div className="space-y-2">
-            <Label>Lesson Completion: {watchedValues.lessonCompletionPercentage}%</Label>
+            <Label>Завершение уроков: {watchedValues.lessonCompletionPercentage}%</Label>
             <Controller
               name="lessonCompletionPercentage"
               control={control}
@@ -124,7 +124,7 @@ export default function GamificationTool() {
           </div>
 
           <div className="space-y-2">
-            <Label>Teacher Feedback Score: {watchedValues.teacherFeedbackScore}/100</Label>
+            <Label>Оценка преподавателя: {watchedValues.teacherFeedbackScore}/100</Label>
              <Controller
               name="teacherFeedbackScore"
               control={control}
@@ -140,7 +140,7 @@ export default function GamificationTool() {
           </div>
           
           <div className="space-y-2">
-            <Label htmlFor="activityLevel">Activity Level</Label>
+            <Label htmlFor="activityLevel">Уровень активности</Label>
              <Controller
               name="activityLevel"
               control={control}
@@ -150,12 +150,12 @@ export default function GamificationTool() {
                   defaultValue={field.value}
                 >
                   <SelectTrigger id="activityLevel">
-                    <SelectValue placeholder="Select activity level" />
+                    <SelectValue placeholder="Выберите уровень активности" />
                   </SelectTrigger>
                   <SelectContent>
-                     <SelectItem value="low">Low</SelectItem>
-                     <SelectItem value="medium">Medium</SelectItem>
-                     <SelectItem value="high">High</SelectItem>
+                     <SelectItem value="low">Низкий</SelectItem>
+                     <SelectItem value="medium">Средний</SelectItem>
+                     <SelectItem value="high">Высокий</SelectItem>
                   </SelectContent>
                 </Select>
               )}
@@ -168,7 +168,7 @@ export default function GamificationTool() {
             ) : (
               <Sparkles className="mr-2 h-4 w-4" />
             )}
-            Analyze Performance
+            Анализировать успеваемость
           </Button>
         </form>
 
@@ -176,7 +176,7 @@ export default function GamificationTool() {
             <Card className="mt-6 bg-secondary">
                 <CardHeader>
                     <CardTitle className="text-lg">
-                        {result.achievementAwarded ? `🏆 Achievement Awarded!` : `🤔 No Achievement This Time`}
+                        {result.achievementAwarded ? `🏆 Достижение присуждено!` : `🤔 В этот раз без достижений`}
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
@@ -186,7 +186,7 @@ export default function GamificationTool() {
                             <p className="text-sm">{result.achievementDescription}</p>
                         </>
                     )}
-                    <p className="text-sm text-muted-foreground"><span className="font-medium">Reason:</span> {result.reason}</p>
+                    <p className="text-sm text-muted-foreground"><span className="font-medium">Причина:</span> {result.reason}</p>
                 </CardContent>
             </Card>
         )}

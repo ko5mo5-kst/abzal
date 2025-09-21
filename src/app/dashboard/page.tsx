@@ -23,8 +23,6 @@ import {
   AvatarImage,
 } from '@/components/ui/avatar';
 import { Progress } from '@/components/ui/progress';
-
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 
@@ -34,7 +32,6 @@ import {
   courses,
   achievements,
   chatMessages,
-  demoTeacher,
 } from '@/lib/data';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import SkillsChart from './skills-chart';
@@ -54,26 +51,32 @@ export default function StudentDashboardPage() {
     <DashboardLayout role="student">
       <div className="mx-auto grid w-full max-w-6xl gap-2">
         <h1 className="font-headline text-3xl font-semibold">
-          Welcome back, {demoStudent.name}!
+          С возвращением, {demoStudent.name}!
         </h1>
       </div>
       <div className="mx-auto grid w-full max-w-6xl items-start gap-6 md:grid-cols-[180px_1fr] lg:grid-cols-[250px_1fr]">
-        <nav className="grid gap-4 text-sm text-muted-foreground">
-          <Link href="#my-courses" className="font-semibold text-primary">
-            My Courses
-          </Link>
-          <Link href="#progress">Progress Overview</Link>
-          <Link href="#achievements">Achievements</Link>
-          <Link href="#chat">Chat with Teacher</Link>
+        <nav className="grid gap-2 text-sm text-muted-foreground">
+          <Button variant="ghost" className="justify-start" asChild>
+            <Link href="#my-courses">Мои курсы</Link>
+          </Button>
+          <Button variant="ghost" className="justify-start" asChild>
+            <Link href="#progress">Обзор прогресса</Link>
+          </Button>
+          <Button variant="ghost" className="justify-start" asChild>
+            <Link href="#achievements">Достижения</Link>
+          </Button>
+          <Button variant="ghost" className="justify-start" asChild>
+            <Link href="#chat">Чат с преподавателем</Link>
+          </Button>
         </nav>
         <div className="grid gap-6">
           <Card id="my-courses">
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <BookMarked /> My Courses
+                <BookMarked /> Мои курсы
               </CardTitle>
               <CardDescription>
-                Continue your learning journey.
+                Продолжайте свой путь обучения.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -89,11 +92,11 @@ export default function StudentDashboardPage() {
                       <CardContent>
                         <Progress value={progress.overallProgress} className="mb-2" />
                         <p className="text-sm text-muted-foreground">
-                          {progress.overallProgress}% complete
+                          {progress.overallProgress}% пройдено
                         </p>
                         <Button asChild className="mt-4 w-full">
                           <Link href={`/courses/${course.id}/lessons/1`}>
-                            {progress.overallProgress > 0 ? 'Continue' : 'Start Course'}
+                            {progress.overallProgress > 0 ? 'Продолжить' : 'Начать курс'}
                           </Link>
                         </Button>
                       </CardContent>
@@ -108,10 +111,10 @@ export default function StudentDashboardPage() {
             <Card id="progress">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                    <CheckCircle /> Progress Overview
+                    <CheckCircle /> Обзор прогресса
                 </CardTitle>
                 <CardDescription>
-                  Your skill distribution based on recent activity.
+                  Распределение ваших навыков на основе последней активности.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -121,10 +124,10 @@ export default function StudentDashboardPage() {
             <Card id="achievements">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                    <Award /> Achievements
+                    <Award /> Достижения
                 </CardTitle>
                 <CardDescription>
-                  Your earned badges and rewards.
+                  Ваши заработанные значки и награды.
                 </CardDescription>
               </CardHeader>
               <CardContent className="grid grid-cols-3 gap-4">
@@ -146,7 +149,7 @@ export default function StudentDashboardPage() {
                     <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed bg-muted">
                         <Star className="h-8 w-8 text-muted-foreground" />
                     </div>
-                    <p className="text-sm font-medium text-muted-foreground">Grammar Guru</p>
+                    <p className="text-sm font-medium text-muted-foreground">Гуру грамматики</p>
                 </div>
               </CardContent>
             </Card>
@@ -154,9 +157,9 @@ export default function StudentDashboardPage() {
           
           <Card id="chat">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2"><MessageSquare /> Chat with Teacher</CardTitle>
+                <CardTitle className="flex items-center gap-2"><MessageSquare /> Чат с преподавателем</CardTitle>
                 <CardDescription>
-                  Have a question? Ask your teacher directly.
+                  Есть вопрос? Спросите своего преподавателя напрямую.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -186,8 +189,8 @@ export default function StudentDashboardPage() {
                     </div>
                   </ScrollArea>
                   <div className="flex items-center gap-2 border-t p-4">
-                    <Input placeholder="Type your message..." className="flex-1" />
-                    <Button>Send</Button>
+                    <Input placeholder="Введите ваше сообщение..." className="flex-1" />
+                    <Button>Отправить</Button>
                   </div>
                 </div>
               </CardContent>

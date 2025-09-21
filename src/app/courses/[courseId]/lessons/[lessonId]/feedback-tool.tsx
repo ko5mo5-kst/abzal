@@ -20,7 +20,7 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from '@/component
 import { useToast } from '@/hooks/use-toast';
 
 const feedbackSchema = z.object({
-  assignmentText: z.string().min(10, 'Assignment must be at least 10 characters.'),
+  assignmentText: z.string().min(10, 'Задание должно содержать не менее 10 символов.'),
 });
 
 type FeedbackFormValues = z.infer<typeof feedbackSchema>;
@@ -60,7 +60,7 @@ export default function FeedbackTool({
     } else {
       toast({
         variant: 'destructive',
-        title: 'Error',
+        title: 'Ошибка',
         description: result.error,
       });
     }
@@ -72,13 +72,13 @@ export default function FeedbackTool({
     <Card className="mt-6">
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-            <Lightbulb /> Automated Feedback Tool
+            <Lightbulb /> Автоматическая проверка
         </CardTitle>
         <CardDescription>
-          Submit your assignment to get instant AI-powered feedback.
+          Отправьте свое задание, чтобы получить мгновенную обратную связь от ИИ.
         </CardDescription>
         <p className="pt-2 text-sm text-muted-foreground">
-          <strong>Instructions:</strong> {lesson.assignmentInstructions}
+          <strong>Инструкции:</strong> {lesson.assignmentInstructions}
         </p>
       </CardHeader>
       <CardContent>
@@ -102,13 +102,13 @@ export default function FeedbackTool({
               {isLoading ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : null}
-              Get Feedback
+              Получить обратную связь
             </Button>
           </form>
         </Form>
         {feedback && (
           <div className="mt-6 rounded-lg border bg-secondary p-4">
-            <h3 className="font-headline font-semibold">AI Feedback:</h3>
+            <h3 className="font-headline font-semibold">Обратная связь от ИИ:</h3>
             <p className="mt-2 whitespace-pre-wrap text-sm">{feedback}</p>
           </div>
         )}

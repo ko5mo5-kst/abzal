@@ -12,8 +12,21 @@ export type Lesson = {
   id: string;
   title: string;
   videoUrl: string;
-  textContent: string;
+  textContentEn: string;
+  textContentRu: string;
   assignmentInstructions: string;
+  quiz: QuizQuestion[];
+};
+
+export type QuizQuestion = {
+  id: string;
+  question: string;
+  options: {
+    id: string;
+    text: string;
+  }[];
+  correctOptionId: string;
+  explanation: string;
 };
 
 export type Student = {
@@ -57,16 +70,81 @@ export const courses: Course[] = [
       {
         id: '1',
         title: 'Урок 1: Приветствия и знакомства',
-        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        textContent: 'В этом уроке вы выучите основные фразы для приветствия и знакомства на английском языке. Мы рассмотрим такие фразы, как "Hello", "My name is...", "Nice to meet you". Практикуйтесь в произношении и использовании этих фраз в диалогах.',
+        videoUrl: 'https://www.youtube.com/embed/videoseries?list=PL43A67A39556B7A6F',
+        textContentEn: 'In this lesson, you will learn basic phrases for greetings and introductions in English. We will cover phrases like "Hello", "My name is...", and "Nice to meet you". Practice your pronunciation and use these phrases in dialogues.',
+        textContentRu: 'В этом уроке вы выучите основные фразы для приветствия и знакомства на английском языке. Мы рассмотрим такие фразы, как "Hello", "My name is...", "Nice to meet you". Практикуйтесь в произношении и использовании этих фраз в диалогах.',
         assignmentInstructions: 'Напишите короткий диалог, в котором два человека знакомятся друг с другом. Используйте фразы, изученные в уроке.',
+        quiz: [
+          {
+            id: 'q1',
+            question: 'How do you say "Привет" in English?',
+            options: [
+              { id: '1', text: 'Goodbye' },
+              { id: '2', text: 'Hello' },
+              { id: '3', text: 'Thank you' },
+              { id: '4', text: 'Sorry' },
+            ],
+            correctOptionId: '2',
+            explanation: '"Hello" is the standard English greeting, similar to "Привет".',
+          },
+          {
+            id: 'q2',
+            question: 'What is a common response to "Nice to meet you"?',
+            options: [
+              { id: '1', text: 'My name is...' },
+              { id: '2', text: 'I am fine' },
+              { id: '3', text: 'Nice to meet you too' },
+              { id: '4', text: 'How are you?' },
+            ],
+            correctOptionId: '3',
+            explanation: '"Nice to meet you too" is a polite and common way to respond when someone says they are pleased to meet you.',
+          },
+          {
+            id: 'q3',
+            question: 'Which phrase means "Как дела?"?',
+            options: [
+              { id: '1', text: 'What is your name?' },
+              { id: '2', text: 'Where are you from?' },
+              { id: '3', text: 'How old are you?' },
+              { id: '4', text: 'How are you?' },
+            ],
+            correctOptionId: '4',
+            explanation: '"How are you?" is the direct translation for "Как дела?".',
+          },
+          {
+            id: 'q4',
+            question: 'How do you introduce yourself?',
+            options: [
+              { id: '1', text: 'Your name is...' },
+              { id: '2', text: 'This is...' },
+              { id: '3', text: 'My name is...' },
+              { id: '4', text: 'He is...' },
+            ],
+            correctOptionId: '3',
+            explanation: 'To introduce yourself, you should say "My name is..." followed by your name.',
+          },
+          {
+            id: 'q5',
+            question: 'What does "Goodbye" mean?',
+            options: [
+              { id: '1', text: 'Спасибо' },
+              { id: '2', text: 'Пожалуйста' },
+              { id: '3', text: 'До свидания' },
+              { id: '4', text: 'Извините' },
+            ],
+            correctOptionId: '3',
+            explanation: '"Goodbye" is used when you are leaving, and it means "До свидания".',
+          },
+        ],
       },
       {
         id: '2',
         title: 'Урок 2: Алфавит и числа',
-        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        textContent: 'Изучение алфавита и чисел от 1 до 20. Этот урок поможет вам заложить основу для дальнейшего изучения языка.',
+        videoUrl: 'https://www.youtube.com/embed/videoseries?list=PL43A67A39556B7A6F',
+        textContentEn: 'Learning the alphabet and numbers from 1 to 20. This lesson will help you build a foundation for further language learning.',
+        textContentRu: 'Изучение алфавита и чисел от 1 до 20. Этот урок поможет вам заложить основу для дальнейшего изучения языка.',
         assignmentInstructions: 'Напишите свое имя и возраст, используя английские буквы и слова для чисел.',
+        quiz: [],
       },
     ],
   },
@@ -81,9 +159,11 @@ export const courses: Course[] = [
       {
         id: '1',
         title: 'Урок 1: Простое настоящее время',
-        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        textContent: 'Разбираем правила использования Present Simple для описания привычек, рутин и фактов.',
+        videoUrl: 'https://www.youtube.com/embed/videoseries?list=PL43A67A39556B7A6F',
+        textContentEn: 'We are covering the rules for using Present Simple to describe habits, routines, and facts.',
+        textContentRu: 'Разбираем правила использования Present Simple для описания привычек, рутин и фактов.',
         assignmentInstructions: 'Напишите 5 предложений о своем обычном дне, используя Present Simple.',
+        quiz: [],
       },
     ],
   },
@@ -98,9 +178,11 @@ export const courses: Course[] = [
       {
         id: '1',
         title: 'Урок 1: Прошедшее время',
-        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        textContent: 'Изучаем Past Simple для описания событий в прошлом.',
+        videoUrl: 'https://www.youtube.com/embed/videoseries?list=PL43A67A39556B7A6F',
+        textContentEn: 'Learning Past Simple for describing events in the past.',
+        textContentRu: 'Изучаем Past Simple для описания событий в прошлом.',
         assignmentInstructions: 'Напишите короткий рассказ о своих прошлых выходных.',
+        quiz: [],
       },
     ],
   },
@@ -115,9 +197,11 @@ export const courses: Course[] = [
       {
         id: '1',
         title: 'Урок 1: Условные предложения',
-        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        textContent: 'Разбираем типы условных предложений и их использование.',
+        videoUrl: 'https://www.youtube.com/embed/videoseries?list=PL43A67A39556B7A6F',
+        textContentEn: 'We are covering types of conditional sentences and their usage.',
+        textContentRu: 'Разбираем типы условных предложений и их использование.',
         assignmentInstructions: 'Придумайте 3 примера на каждый тип условных предложений.',
+        quiz: [],
       },
     ],
   },
@@ -132,9 +216,11 @@ export const courses: Course[] = [
       {
         id: '1',
         title: 'Урок 1: Продвинутая лексика',
-        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        textContent: 'Расширяем словарный запас идиомами и сложными выражениями.',
+        videoUrl: 'https://www.youtube.com/embed/videoseries?list=PL43A67A39556B7A6F',
+        textContentEn: 'Expanding vocabulary with idioms and complex expressions.',
+        textContentRu: 'Расширяем словарный запас идиомами и сложными выражениями.',
         assignmentInstructions: 'Напишите эссе, используя не менее 10 новых идиом.',
+        quiz: [],
       },
     ],
   },
@@ -149,9 +235,11 @@ export const courses: Course[] = [
       {
         id: '1',
         title: 'Урок 1: Нюансы языка',
-        videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
-        textContent: 'Изучаем тонкости английского языка, стилистические приемы и регистры общения.',
+        videoUrl: 'https://www.youtube.com/embed/videoseries?list=PL43A67A39556B7A6F',
+        textContentEn: 'Studying the subtleties of the English language, stylistic devices, and registers of communication.',
+        textContentRu: 'Изучаем тонкости английского языка, стилистические приемы и регистры общения.',
         assignmentInstructions: 'Проанализируйте речь известного спикера и опишите использованные им стилистические приемы.',
+        quiz: [],
       },
     ],
   },
@@ -160,7 +248,7 @@ export const courses: Course[] = [
 export const students: Student[] = [
   {
     id: 'student-1',
-    name: 'Айзере',
+    name: 'Артём',
     avatarUrl: 'https://picsum.photos/seed/student1/100/100',
   },
   {
@@ -205,7 +293,7 @@ export const studentProgress: StudentProgress[] = [
 export const demoStudent = students[0];
 export const demoTeacher = {
   id: 'teacher-1',
-  name: 'Г-н Смит',
+  name: 'Абзал',
   avatarUrl: 'https://picsum.photos/seed/teacher1/100/100',
 };
 
@@ -234,13 +322,13 @@ export const chatMessages = [
   {
     id: 2,
     sender: demoTeacher,
-    text: 'Здравствуйте, Айзере! Конечно, спрашивайте.',
+    text: 'Здравствуйте, Артём! Конечно, спрашивайте.',
     timestamp: '10:31'
   },
   {
     id: 3,
     sender: demoStudent,
-    text: 'Я не совсем поняла, как использовать Present Simple в третьем лице.',
+    text: 'Я не совсем понял, как использовать Present Simple в третьем лице.',
     timestamp: '10:32'
   }
 ];
@@ -248,7 +336,7 @@ export const chatMessages = [
 export const testimonials: Testimonial[] = [
   {
     id: '1',
-    name: 'Айзере',
+    name: 'Артём',
     course: 'B1 - Средний (Intermediate)',
     quote: 'Замечательные преподаватели и удобная платформа! Мой английский стал значительно лучше всего за несколько месяцев. Спасибо AbzalSchool!',
     avatarUrl: 'https://picsum.photos/seed/student1/100/100',
