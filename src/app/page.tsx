@@ -148,24 +148,20 @@ function ContactModal({ isOpen, onOpenChange }: { isOpen: boolean, onOpenChange:
     return (
         <Dialog open={isOpen} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-md">
-                <Card className="border-0 shadow-none">
-                    <CardHeader>
-                        <CardTitle>Запись на пробный урок</CardTitle>
-                        <CardDescription>
-                            Оставьте свои данные, и мы свяжемся с вами для подтверждения.
-                        </CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <form onSubmit={handleSubmit} className="space-y-4">
-                            <Input placeholder="Имя" required />
-                            <Input placeholder="Фамилия" required />
-                            <Input type="tel" placeholder="Номер телефона" required />
-                            <Button type="submit" className="w-full">
-                                Запросить звонок
-                            </Button>
-                        </form>
-                    </CardContent>
-                </Card>
+                <DialogHeader>
+                    <DialogTitle>Запись на пробный урок</DialogTitle>
+                    <DialogDescription>
+                        Оставьте свои данные, и мы свяжемся с вами для подтверждения.
+                    </DialogDescription>
+                </DialogHeader>
+                <form onSubmit={handleSubmit} className="space-y-4">
+                    <Input placeholder="Имя" required />
+                    <Input placeholder="Фамилия" required />
+                    <Input type="tel" placeholder="Номер телефона" required />
+                    <Button type="submit" className="w-full">
+                        Запросить звонок
+                    </Button>
+                </form>
             </DialogContent>
       </Dialog>
     )
