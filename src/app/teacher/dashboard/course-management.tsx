@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BookMarked, Edit, PlusCircle, Trash2, MoreVertical } from 'lucide-react';
 import {
   Card,
@@ -41,9 +41,20 @@ import type { Course } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 
 
+type CourseWithStudentCount = Course & { studentCount: number };
+
 export default function CourseManagement() {
-  const [courses, setCourses] = useState<Course[]>(initialCourses);
+  const [courses, setCourses] = useState<CourseWithStudentCount[]>([]);
   const { toast } = useToast();
+
+  useEffect(() => {
+    // Generate random student counts only once on the client-side
+    const coursesWithCounts = initialCourses.map(course => ({
+        ...course,
+        studentCount: Math.floor(Math.random() * 20) + 5
+    }));
+    setCourses(coursesWithCounts);
+  }, []);
 
   const handleDeleteCourse = (courseId: string) => {
     // Эта функция будет только имитировать удаление в состоянии компонента,
@@ -107,7 +118,7 @@ export default function CourseManagement() {
                   <Badge variant="outline">{course.level}</Badge>
                 </TableCell>
                 <TableCell>{course.price.toLocaleString('kk-KZ')}</TableCell>
-                <TableCell>{Math.floor(Math.random() * 20) + 5}</TableCell>
+                <TableCell>{course.studentCount}</TableCell>
                 <TableCell className="text-right">
                 <AlertDialog>
                     <DropdownMenu>
