@@ -7,7 +7,8 @@ import {
   MessageSquare,
   Users,
   Award,
-  BookMarked
+  BookMarked,
+  Settings,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -17,7 +18,6 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { courses } from '@/lib/data';
 
 type NavItem = {
   href: string;
@@ -38,6 +38,7 @@ export default function Sidebar({ role }: { role: 'student' | 'teacher' }) {
   const teacherNavItems: NavItem[] = [
     { href: '/teacher/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { href: '/teacher/dashboard#students', icon: Users, label: 'Students' },
+    { href: '/teacher/dashboard#courses', icon: BookMarked, label: 'Courses' },
     { href: '/teacher/dashboard#gamification', icon: Award, label: 'Gamification' },
   ];
 
@@ -73,24 +74,22 @@ export default function Sidebar({ role }: { role: 'student' | 'teacher' }) {
           ))}
         </TooltipProvider>
       </nav>
-      {role === 'student' && (
-        <nav className="mt-auto flex flex-col items-center gap-4 px-2 sm:py-5">
-           <TooltipProvider>
-            <Tooltip>
-                <TooltipTrigger asChild>
-                <Link
-                    href="/#courses"
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
-                >
-                    <BookMarked className="h-5 w-5" />
-                    <span className="sr-only">All Courses</span>
-                </Link>
-                </TooltipTrigger>
-                <TooltipContent side="right">All Courses</TooltipContent>
-            </Tooltip>
-           </TooltipProvider>
-        </nav>
-      )}
+      <nav className="mt-auto flex flex-col items-center gap-4 px-2 sm:py-5">
+        <TooltipProvider>
+        <Tooltip>
+            <TooltipTrigger asChild>
+            <Link
+                href="#"
+                className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8"
+            >
+                <Settings className="h-5 w-5" />
+                <span className="sr-only">Settings</span>
+            </Link>
+            </TooltipTrigger>
+            <TooltipContent side="right">Settings</TooltipContent>
+        </Tooltip>
+        </TooltipProvider>
+      </nav>
     </aside>
   );
 }

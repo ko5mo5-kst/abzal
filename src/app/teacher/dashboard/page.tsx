@@ -20,6 +20,8 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Progress } from '@/components/ui/progress';
 import { courses, students, studentProgress } from '@/lib/data';
 import GamificationTool from './gamification-tool';
+import InviteStudentForm from './invite-student-form';
+import CourseManagement from './course-management';
 
 export default function TeacherDashboardPage() {
   return (
@@ -78,8 +80,15 @@ export default function TeacherDashboardPage() {
             </CardContent>
           </Card>
         </div>
+
+        <CourseManagement />
+
         <div className="grid gap-6 lg:grid-cols-2">
-          <Card id="students">
+          <InviteStudentForm />
+          <GamificationTool />
+        </div>
+
+        <Card id="students">
             <CardHeader>
               <CardTitle className="flex items-center gap-2"><Users /> Прогресс студентов</CardTitle>
               <CardDescription>
@@ -129,8 +138,7 @@ export default function TeacherDashboardPage() {
               </Table>
             </CardContent>
           </Card>
-          <GamificationTool />
-        </div>
+        
       </div>
     </DashboardLayout>
   );
