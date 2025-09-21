@@ -22,6 +22,14 @@ export type Student = {
   avatarUrl: string;
 };
 
+export type Testimonial = {
+  id: string;
+  name: string;
+  course: string;
+  quote: string;
+  avatarUrl: string;
+};
+
 export type StudentProgress = {
   studentId: string;
   courseId: string;
@@ -40,10 +48,10 @@ export type Achievement = {
 export const courses: Course[] = [
   {
     id: '1',
-    title: 'English A1 - Beginner',
+    title: 'A1 - Начальный уровень (Beginner)',
     level: 'A1',
-    description: 'Start your journey with the basics of English. Learn essential vocabulary and grammar.',
-    price: 15000,
+    description: 'Начните свой путь с основ английского. Изучите базовую лексику и грамматику.',
+    price: 25000,
     imageUrl: 'https://picsum.photos/seed/a1/400/250',
     lessons: [
       {
@@ -64,10 +72,10 @@ export const courses: Course[] = [
   },
   {
     id: '2',
-    title: 'English A2 - Elementary',
+    title: 'A2 - Элементарный (Elementary)',
     level: 'A2',
-    description: 'Build on your basic knowledge. Understand simple sentences and frequently used expressions.',
-    price: 20000,
+    description: 'Закрепите базовые знания. Понимайте простые предложения и часто используемые выражения.',
+    price: 30000,
     imageUrl: 'https://picsum.photos/seed/a2/400/250',
     lessons: [
       {
@@ -81,10 +89,10 @@ export const courses: Course[] = [
   },
   {
     id: '3',
-    title: 'English B1 - Intermediate',
+    title: 'B1 - Средний (Intermediate)',
     level: 'B1',
-    description: 'Engage in conversations on familiar topics and describe experiences and events.',
-    price: 25000,
+    description: 'Участвуйте в беседах на знакомые темы, описывайте впечатления и события.',
+    price: 35000,
     imageUrl: 'https://picsum.photos/seed/b1/400/250',
     lessons: [
       {
@@ -98,10 +106,10 @@ export const courses: Course[] = [
   },
   {
     id: '4',
-    title: 'English B2 - Upper-Intermediate',
+    title: 'B2 - Выше среднего (Upper-Inter.)',
     level: 'B2',
-    description: 'Understand complex texts and interact with a degree of fluency and spontaneity.',
-    price: 30000,
+    description: 'Понимайте сложные тексты и общайтесь с достаточной степенью беглости и спонтанности.',
+    price: 40000,
     imageUrl: 'https://picsum.photos/seed/b2/400/250',
     lessons: [
       {
@@ -115,10 +123,10 @@ export const courses: Course[] = [
   },
   {
     id: '5',
-    title: 'English C1 - Advanced',
+    title: 'C1 - Продвинутый (Advanced)',
     level: 'C1',
-    description: 'Use language flexibly for social, academic, and professional purposes.',
-    price: 35000,
+    description: 'Гибко используйте язык в социальных, академических и профессиональных целях.',
+    price: 45000,
     imageUrl: 'https://picsum.photos/seed/c1/400/250',
     lessons: [
       {
@@ -132,10 +140,10 @@ export const courses: Course[] = [
   },
   {
     id: '6',
-    title: 'English C2 - Proficient',
+    title: 'C2 - В совершенстве (Proficiency)',
     level: 'C2',
-    description: 'Understand with ease virtually everything heard or read. Express yourself spontaneously.',
-    price: 40000,
+    description: 'С легкостью понимайте практически все услышанное или прочитанное. Выражайтесь спонтанно.',
+    price: 50000,
     imageUrl: 'https://picsum.photos/seed/c2/400/250',
     lessons: [
       {
@@ -197,21 +205,21 @@ export const studentProgress: StudentProgress[] = [
 export const demoStudent = students[0];
 export const demoTeacher = {
   id: 'teacher-1',
-  name: 'Mr. Smith',
+  name: 'Г-н Смит',
   avatarUrl: 'https://picsum.photos/seed/teacher1/100/100',
 };
 
 export const achievements: Achievement[] = [
   {
     id: 'ach-1',
-    name: 'First Steps',
-    description: 'Completed your first lesson!',
+    name: 'Первые шаги',
+    description: 'Вы завершили свой первый урок!',
     icon: 'Footprints',
   },
   {
     id: 'ach-2',
-    name: 'Course Starter',
-    description: 'Started a new course.',
+    name: 'Начало положено',
+    description: 'Вы начали новый курс.',
     icon: 'Rocket',
   },
 ];
@@ -221,18 +229,42 @@ export const chatMessages = [
     id: 1,
     sender: demoStudent,
     text: 'Здравствуйте, у меня вопрос по домашнему заданию.',
-    timestamp: '10:30 AM'
+    timestamp: '10:30'
   },
   {
     id: 2,
     sender: demoTeacher,
     text: 'Здравствуйте, Айзере! Конечно, спрашивайте.',
-    timestamp: '10:31 AM'
+    timestamp: '10:31'
   },
   {
     id: 3,
     sender: demoStudent,
     text: 'Я не совсем поняла, как использовать Present Simple в третьем лице.',
-    timestamp: '10:32 AM'
+    timestamp: '10:32'
   }
-]
+];
+
+export const testimonials: Testimonial[] = [
+  {
+    id: '1',
+    name: 'Айзере',
+    course: 'B1 - Средний (Intermediate)',
+    quote: 'Замечательные преподаватели и удобная платформа! Мой английский стал значительно лучше всего за несколько месяцев. Спасибо AbzalSchool!',
+    avatarUrl: 'https://picsum.photos/seed/student1/100/100',
+  },
+  {
+    id: '2',
+    name: 'Бекзат',
+    course: 'A2 - Элементарный (Elementary)',
+    quote: 'Раньше я боялся говорить по-английски, но здесь я преодолел языковой барьер. Уроки проходят очень интересно и динамично.',
+    avatarUrl: 'https://picsum.photos/seed/student2/100/100',
+  },
+  {
+    id: '3',
+    name: 'Гаухар',
+    course: 'C1 - Продвинутый (Advanced)',
+    quote: 'Я готовилась к международному экзамену, и курсы в AbzalSchool мне очень помогли. Я смогла значительно улучшить свои навыки и успешно сдала тест.',
+    avatarUrl: 'https://picsum.photos/seed/student3/100/100',
+  },
+];

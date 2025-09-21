@@ -30,13 +30,19 @@ export default function Header() {
           href="/#courses"
           className="text-muted-foreground transition-colors hover:text-foreground"
         >
-          Courses
+          Курсы
         </Link>
         <Link
           href="/dashboard"
           className={cn("transition-colors hover:text-foreground", isDashboard ? "text-foreground" : "text-muted-foreground")}
         >
-          Dashboard
+          Панель управления
+        </Link>
+         <Link
+          href="/#contacts"
+          className="text-muted-foreground transition-colors hover:text-foreground"
+        >
+          Контакты
         </Link>
       </nav>
       <div className="ml-auto flex items-center gap-4">
@@ -44,22 +50,22 @@ export default function Header() {
           <DropdownMenuTrigger asChild>
             <Button variant="outline" size="sm">
               <Users className="mr-2 h-4 w-4" />
-              Try Demo
+              Демо-версия
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>View As</DropdownMenuLabel>
+            <DropdownMenuLabel>Войти как</DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
               <Link href="/dashboard">
                 <User className="mr-2 h-4 w-4" />
-                Student
+                Студент
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
               <Link href="/teacher/dashboard">
                 <User className="mr-2 h-4 w-4" />
-                Teacher
+                Учитель
               </Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
